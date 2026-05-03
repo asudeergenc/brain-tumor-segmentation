@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Beyin Tümörü Segmentasyonu</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            text-align: center;
+        }
+
+        h2 {
+            color: #2c3e50;
+        }
+
+        form {
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            width: 400px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #3498db;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        .results {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .image-box {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        img {
+            width: 280px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>🧠 Beyin Tümörü Segmentasyonu</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    <input type="file" name="file" accept=".png,.jpg,.jpeg,.tif,.tiff" required>
+    <br><br>
+    <button type="submit">Segmentasyonu Başlat</button>
+</form>
+
+{% if uploaded_image %}
+<div class="results">
+    <div class="image-box">
+        <h4>Orijinal MR</h4>
+        <img src="{{ url_for('static', filename=uploaded_image) }}">
+    </div>
+
+    {% if segmented_image %}
+    <div class="image-box">
+        <h4>Segmentasyon Sonucu</h4>
+        <img src="{{ url_for('static', filename=segmented_image) }}">
+    </div>
+    {% endif %}
+</div>
+{% endif %}
+
+</body>
+</html>

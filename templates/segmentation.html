@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Brain Tumor Segmentation</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #ffeef8; /* açık pembe arka plan */
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            color: #ff4d94; /* canlı pembe */
+            margin-top: 30px;
+            text-align: center;
+            text-shadow: 1px 1px 3px #ffb3d9;
+        }
+
+
+        .upload-container {
+            margin: 25px 0;
+            text-align: center;
+        }
+
+        input[type="file"] {
+            padding: 12px;
+            margin-right: 10px;
+            border-radius: 8px;
+            border: 1px solid #ffb3d9;
+            background-color: #fff0f5;
+            cursor: pointer;
+        }
+
+        input[type="file"]:hover {
+            border-color: #ff66b3;
+        }
+
+        button {
+            background-color: #ff66b3;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            cursor: pointer;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 2px 2px 6px #ffb3d9;
+        }
+
+        button:hover {
+            background-color: #ff3385;
+            transform: translateY(-2px);
+            box-shadow: 3px 3px 8px #ff99cc;
+        }
+
+        .images {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .images img {
+            max-width: 100%;
+            height: auto;
+            border: 3px solid #ff66b3;
+            border-radius: 15px;
+            box-shadow: 3px 3px 10px #ffb3d9;
+            transition: transform 0.3s;
+        }
+
+        .images img:hover {
+            transform: scale(1.05);
+        }
+
+        .image-box {
+            text-align: center;
+        }
+
+        .image-box p {
+            font-weight: bold;
+            color: #ff3385;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .images {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Brain Tumor Segmentation</h1>
+
+    <p style="text-align:center; color:#ff66b3; font-style:italic; margin-top:-10px;">
+Upload a brain MRI scan and get the segmented tumor highlighted in red.
+    </p>
+
+    <div class="upload-container">
+        <form action="/segmentation" method="POST" enctype="multipart/form-data">
+            <input type="file" name="file" required>
+            <button type="submit">Predict</button>
+        </form>
+    </div>
+
+    <div class="images">
+        {% if uploaded_image %}
+        <div class="image-box">
+            <p>Original</p>
+            <img src="{{ url_for('static', filename=uploaded_image) }}" alt="Uploaded Image">
+        </div>
+        {% endif %}
+
+        {% if segmented_image %}
+<div class="image-box">
+    <p>Segmented</p>
+    <img src="{{ url_for('static', filename=segmented_image) }}" alt="Segmented Image" title="Red area indicates tumor">
+</div>
+{% endif %}
+
+
+    </div>
+<!-- Footer: sayfanın sonunda -->
+<footer>
+    <p>© 2025 BrainSeg Inc. All rights reserved.</p>
+    <p>Designed with ❤️ by Asude</p>
+</footer>
+
+<style>
+    footer {
+        width: 100%;
+        background-color: #ffccde; /* açık pembe ton */
+        text-align: center;
+        padding: 15px 0;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        box-shadow: 0 -3px 5px rgba(0,0,0,0.1);
+        font-size: 14px;
+        color: #b30059; /* koyu pembe */
+    }
+
+    footer p {
+        margin: 4px 0;
+    }
+</style>
+
+</body>
+</html>

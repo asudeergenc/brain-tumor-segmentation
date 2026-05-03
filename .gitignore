@@ -1,0 +1,42 @@
+# virtual environments
+venv/
+.venv/
+
+# IDE files
+.idea/
+.vscode/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# environment files
+.env
+
+# large model files
+*.h5
+*.keras
+*.pkl
+*.joblib
+
+# installer / wheel files
+*.whl
+
+# datasets and uploaded files
+static/uploads/
+static/kaggle_3m/
+static/tcga/
+kaggle_3m/
+TCGA/
+tcga/
+
+# system files
+.DS_Store
+Thumbs.db
+
+# medical image files / sample outputs
+static/*.tif
+static/*.tiff
+static/*.png
